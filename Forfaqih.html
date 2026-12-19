@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Bro 💜</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(
+    180deg,
+    #10052d,
+    #462078,
+    #fa8b9d
+  );
+}
+
+/* Sunset */
+.sun {
+  position: fixed;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: #ffcf83;
+  box-shadow: 0 0 80px #ff9bba;
+  top: 12%;
+  right: 12%;
+}
+
+/* Mountains */
+.mountain {
+  position: fixed;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 50vw solid transparent;
+  border-right: 50vw solid transparent;
+  border-bottom: 45vh solid #211044;
+}
+
+.mountain.back {
+  border-bottom-color: #48205e;
+  transform: translateY(35px) scale(1.2);
+}
+
+/* Stars */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  color: white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+
+/* Main card */
+.card {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 390px;
+  padding: 35px 22px;
+  text-align: center;
+  border-radius: 25px;
+  background: rgba(20, 8, 45, .72);
+  border: 1px solid rgba(255,255,255,.3);
+  backdrop-filter: blur(15px);
+  box-shadow:
+    0 0 20px #a64dff,
+    0 0 50px rgba(183, 83, 255, .5);
+  animation: muncul 1s ease;
+}
+
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Gojo image */
+.gojo {
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px #b34cff);
+  animation: melayang 3s ease-in-out infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes melayang {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Text */
+h1 {
+  font-size: 34px;
+  color: white;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 15px #b34cff,
+    0 0 30px #8c35ff;
+  margin-bottom: 20px;
+}
+
+p {
+  color: #f5eaff;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+
+.small {
+  color: #ffcaee;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+button {
+  border: none;
+  padding: 13px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.yes {
+  background: #bd69ff;
+  color: white;
+  box-shadow: 0 0 15px #bd69ff;
+}
+
+.no {
+  background: white;
+  color: #562078;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px white;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  margin-top: 22px;
+  font-size: 11px;
+  color: #d8b8f5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sun"></div>
+<div class="mountain back"></div>
+<div class="mountain"></div>
+
+<div class="stars">
+  <span class="star" style="top:10%;left:15%">✦</span>
+  <span class="star" style="top:20%;left:75%">✧</span>
+  <span class="star" style="top:35%;left:25%">✦</span>
+  <span class="star" style="top:15%;left:50%">✧</span>
+  <span class="star" style="top:45%;left:85%">✦</span>
+  <span class="star" style="top:65%;left:12%">✧</span>
+</div>
+
+<div class="card">
+
+  <!-- HALAMAN PERTAMA -->
+  <div id="page1">
+    <img src="gojo.png" alt="Gojo" class="gojo">
+
+    <h1>HELO BRO</h1>
+
+    <p>Ndak ku tau knp ko</p>
+    <p>Tapi setidaknya maafkan ka</p>
+    <p>Klo tidak mau Ndak papa juga</p>
+
+    <p class="small">Yang jujur 😊</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="pilih('yes')">
+        MAAFIN 💜
+      </button>
+
+      <button class="no" onclick="pilih('no')">
+        TIDAK
+      </button>
+    </div>
+  </div>
+
+  <!-- HALAMAN KEDUA -->
+  <div id="page2" class="hidden">
+    <img src="gojo.png" alt="Gojo" class="gojo">
+
+    <h1 id="judul"></h1>
+
+    <p id="pesan1"></p>
+    <p id="pesan2"></p>
+    <p id="pesan3"></p>
+
+    <p class="footer">THANKS FOR READING 💜</p>
+  </div>
+
+</div>
+
+<script>
+function pilih(jawaban) {
+
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+
+  if (jawaban === "yes") {
+
+    document.getElementById("judul").innerHTML =
+      "THANKS BRO!";
+
+    document.getElementById("pesan1").innerHTML =
+      "Jadi Byone kapan? 😎";
+
+    document.getElementById("pesan2").innerHTML =
+      "Kabarin di WA waktunya 📱";
+
+    document.getElementById("pesan3").innerHTML =
+      "Klo GK mau chat aja 🔥";
+
+  } else {
+
+    document.getElementById("judul").innerHTML =
+      "GAPAPA BRO";
+
+    document.getElementById("pesan1").innerHTML =
+      "Terserah kau meni saja";
+
+    document.getElementById("pesan2").innerHTML =
+      "Ndak bisa ka juga paksa ko";
+
+    document.getElementById("pesan3").innerHTML =
+      "SEE YOU NEXT TIME 👋";
+  }
+}
+</script>
+
+</body>
+</html>
